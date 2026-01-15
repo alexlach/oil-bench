@@ -1,0 +1,36 @@
+dataset_path: data/oilbench_v1.jsonl
+output_dir: outputs/
+prompt_version: v1
+max_tokens: 16384
+temperature: 0
+verify_ssl: false  # Set to false to disable SSL verification (for corporate proxies)
+
+concurrency:
+  openai: 10
+  anthropic: 10
+  google: 10
+
+retries:
+  max_attempts: 5
+  min_wait_s: 1
+  max_wait_s: 30
+  jitter: true
+
+models:
+  openai:
+    - gpt-5.2
+    - gpt-5
+    - gpt-5-mini
+    - gpt-5-nano
+    - gpt-4.1
+    - gpt-4.1-mini
+    - gpt-4.1-nano
+    - gpt-4o
+    - gpt-4o-mini
+    - o3
+  anthropic:
+    - claude-haiku-4-5-20251001
+    - claude-sonnet-4-5-20250929
+    - claude-opus-4-5-20251101
+    - claude-sonnet-4-20250514
+    - claude-3-7-sonnet-20250219
