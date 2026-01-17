@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
-Provider = Literal["openai", "anthropic", "google"]
+Provider = Literal["openai", "anthropic", "google", "local"]
 
 
 @dataclass

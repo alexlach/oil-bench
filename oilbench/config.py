@@ -7,7 +7,7 @@ from typing import Literal
 import yaml
 from dotenv import load_dotenv
 
-Provider = Literal["openai", "anthropic", "google"]
+Provider = Literal["openai", "anthropic", "google", "local"]
 
 
 @dataclass
@@ -36,6 +36,9 @@ class Config:
     anthropic_api_key: str | None = field(default=None, repr=False)
     gemini_api_key: str | None = field(default=None, repr=False)
 
+    # Local LLM server config (LM Studio, Ollama, etc.)
+    local_base_url: str = field(default="http://localhost:1234/v1")
+
 
 def load_config(config_path: Path) -> Config:
     """Load config from YAML file and environment variables."""
@@ -55,6 +58,7 @@ def load_config(config_path: Path) -> Config:
             "openai": raw.get("concurrency", {}).get("openai", 10),
             "anthropic": raw.get("concurrency", {}).get("anthropic", 5),
             "google": raw.get("concurrency", {}).get("google", 10),
+            "local": raw.get("concurrency", {}).get("local", 1),
         },
         retries=RetryConfig(
             max_attempts=raw.get("retries", {}).get("max_attempts", 8),
@@ -66,11 +70,13 @@ def load_config(config_path: Path) -> Config:
             "openai": raw.get("models", {}).get("openai", []),
             "anthropic": raw.get("models", {}).get("anthropic", []),
             "google": raw.get("models", {}).get("google", []),
+            "local": raw.get("models", {}).get("local", []),
         },
         run_name=raw.get("run_name"),
         openai_api_key=os.getenv("OPENAI_API_KEY"),
         anthropic_api_key=os.getenv("ANTHROPIC_API_KEY"),
         gemini_api_key=os.getenv("GEMINI_API_KEY"),
+        local_base_url=os.getenv("LOCAL_LLM_BASE_URL", "http://localhost:1234/v1"),
     )
 
 
@@ -83,5 +89,8 @@ def get_active_providers(config: Config) -> list[Provider]:
         active.append("anthropic")
     if config.gemini_api_key and config.models["google"]:
         active.append("google")
+    # Local provider doesn't need an API key, just models configured
+    if config.models["local"]:
+        active.append("local")
     return active
 

@@ -21,7 +21,7 @@ from .config import Config, Provider
 from .dataset import Question
 from .grading import extract_answer, grade, normalize
 from .prompt import get_prompt_hash, get_system_prompt
-from .providers import AnthropicClient, GoogleClient, OpenAIClient
+from .providers import AnthropicClient, GoogleClient, LocalClient, OpenAIClient
 from .providers.base import ModelResult, ProviderClient
 
 
@@ -58,6 +58,10 @@ def create_clients(config: Config) -> dict[Provider, ProviderClient]:
     if config.gemini_api_key and config.models["google"]:
         clients["google"] = GoogleClient(
             config.gemini_api_key, verify_ssl=config.verify_ssl
+        )
+    if config.models["local"]:
+        clients["local"] = LocalClient(
+            base_url=config.local_base_url, verify_ssl=config.verify_ssl
         )
     return clients
 
