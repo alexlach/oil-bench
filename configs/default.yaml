@@ -9,6 +9,7 @@ concurrency:
   openai: 10
   anthropic: 10
   google: 10
+  local: 1  # Local models typically run one at a time
 
 retries:
   max_attempts: 5
@@ -34,3 +35,11 @@ models:
     - claude-opus-4-5-20251101
     - claude-sonnet-4-20250514
     - claude-3-7-sonnet-20250219
+
+  # Local models via LM Studio or other OpenAI-compatible servers
+  # Add model names as they appear in LM Studio (e.g., "llama-3.2-3b-instruct")
+  # Set LOCAL_LLM_BASE_URL env var if not using default http://localhost:1234/v1
+  local: []
+    # - llama-3.2-3b-instruct
+    # - qwen2.5-7b-instruct
+    # - mistral-7b-instruct-v0.3
