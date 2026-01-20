@@ -68,7 +68,7 @@ def run(
 
     # Override models if specified
     if models:
-        config.models = {"openai": [], "anthropic": [], "google": []}
+        config.models = {"openai": [], "anthropic": [], "google": [], "local": []}
         for m in models:
             if ":" not in m:
                 console.print(
