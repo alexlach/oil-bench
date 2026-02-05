@@ -35,6 +35,11 @@ MODEL_ALIASES = {
     "claude-opus-4-5-20251101": "claude-opus-4-5",
     "claude-sonnet-4-20250514": "claude-sonnet-4",
     "claude-3-7-sonnet-20250219": "claude-3-7-sonnet",
+    "claude-opus-4-6": "claude-opus-4-6",
+    "claude-opus-4-6-extended-thinking": "opus-4-6-ext-thinking",
+    "claude-haiku-4-5-20251001-extended-thinking": "haiku-4-5-ext-thinking",
+    "claude-sonnet-4-5-20250929-extended-thinking": "sonnet-4-5-ext-thinking",
+    "claude-opus-4-5-20251101-extended-thinking": "opus-4-5-ext-thinking",
     "gemini-3-pro-preview": "gemini-3-pro",
     "gemini-3-flash-preview": "gemini-3-flash",
 }
@@ -56,6 +61,11 @@ MODEL_PRICING = {
     "claude-opus-4-5-20251101": {"input": 5.0, "output": 25.0},
     "claude-sonnet-4-20250514": {"input": 3.0, "output": 15.0},
     "claude-3-7-sonnet-20250219": {"input": 3.0, "output": 15.0},
+    "claude-opus-4-6": {"input": 5.0, "output": 25.0},
+    "claude-opus-4-6-extended-thinking": {"input": 5.0, "output": 25.0},
+    "claude-haiku-4-5-20251001-extended-thinking": {"input": 1.0, "output": 5.0},
+    "claude-sonnet-4-5-20250929-extended-thinking": {"input": 3.0, "output": 15.0},
+    "claude-opus-4-5-20251101-extended-thinking": {"input": 5.0, "output": 25.0},
     "gemini-3-pro-preview": {"input": 2.0, "output": 12.0},
     "gemini-3-flash-preview": {"input": 0.50, "output": 3.00},
 }
